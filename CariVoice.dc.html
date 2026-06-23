@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  ::selection { background: #FF5630; color: #fff; }
+  @keyframes floatA { 0%,100%{ transform: translate(0,0) rotate(0deg); } 50%{ transform: translate(0,-26px) rotate(8deg); } }
+  @keyframes floatB { 0%,100%{ transform: translate(0,0) rotate(0deg); } 50%{ transform: translate(0,22px) rotate(-10deg); } }
+  @keyframes spinSlow { to { transform: rotate(360deg); } }
+  @keyframes fadeUp { from { opacity:0; transform: translateY(18px);} to { opacity:1; transform: translateY(0);} }
+  @keyframes blink { 0%,49%{opacity:1;} 50%,100%{opacity:0;} }
+  @keyframes pulseRing { 0%{ transform: scale(1); opacity:.55;} 100%{ transform: scale(2.3); opacity:0;} }
+  @keyframes shimmer { to { background-position: 200% center; } }
+</style>
+</helmet>
+<template id="__bundler_thumbnail">
+  <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <rect width="100" height="100" fill="#FFF4E8"/>
+    <rect x="30" y="30" width="40" height="40" rx="13" fill="url(#g)"/>
+    <g fill="#fff"><rect x="44" y="42" width="3.5" height="9" rx="1.7"/><rect x="50.5" y="38" width="3.5" height="17" rx="1.7"/><rect x="57" y="44" width="3.5" height="11" rx="1.7"/></g>
+    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9E2C"/><stop offset="0.55" stop-color="#FF5630"/><stop offset="1" stop-color="#E5286F"/></linearGradient></defs>
+  </svg>
+</template>
+<div style="font-family:'DM Sans',sans-serif; background:#FFF4E8; color:#3A1410; min-height:100vh; overflow-x:hidden; position:relative;">
+
+  <!-- NAV -->
+  <nav style="position:sticky; top:0; z-index:50; display:flex; align-items:center; justify-content:space-between; padding:18px 40px; background:rgba(255,244,232,0.82); backdrop-filter:blur(14px); border-bottom:1px solid rgba(17,32,58,0.07);">
+    <div onClick="{{ goHome }}" style="display:flex; align-items:center; gap:12px; cursor:pointer;">
+      <div style="width:40px; height:40px; border-radius:13px; background:linear-gradient(135deg,#FF9E2C,#FF5630 50%,#E5286F); display:flex; align-items:center; justify-content:center; box-shadow:0 8px 22px rgba(255,86,48,0.35);">
+        <div style="display:flex; gap:3px; align-items:center; height:18px;">
+          <span style="width:3px; height:8px; background:#fff; border-radius:2px;"></span>
+          <span style="width:3px; height:16px; background:#fff; border-radius:2px;"></span>
+          <span style="width:3px; height:11px; background:#fff; border-radius:2px;"></span>
+        </div>
+      </div>
+      <span style="font-family:'Sora',sans-serif; font-weight:800; font-size:21px; letter-spacing:-0.4px;">Cari<span style="background:linear-gradient(120deg,#FF9E2C,#FF5630);-webkit-background-clip:text;background-clip:text;color:transparent;">Voice</span></span>
+    </div>
+    <div style="display:flex; align-items:center; gap:8px;">
+      <span onClick="{{ goHome }}" style="cursor:pointer; padding:9px 16px; border-radius:11px; font-weight:600; font-size:15px; color:{{ homeColor }}; background:{{ homeBg }};">Home</span>
+      <span onClick="{{ goStudio }}" style="cursor:pointer; padding:9px 16px; border-radius:11px; font-weight:600; font-size:15px; color:{{ studioColor }}; background:{{ studioBg }};">Studio</span>
+      <span onClick="{{ goLibrary }}" style="cursor:pointer; padding:9px 16px; border-radius:11px; font-weight:600; font-size:15px; color:{{ libraryColor }}; background:{{ libraryBg }};">Library</span>
+      <span onClick="{{ goMobile }}" style="cursor:pointer; padding:9px 16px; border-radius:11px; font-weight:600; font-size:15px; color:{{ mobileColor }}; background:{{ mobileBg }};">Mobile</span>
+      <button onClick="{{ startSession }}" style="margin-left:8px; border:none; cursor:pointer; font-family:'DM Sans',sans-serif; font-weight:700; font-size:15px; color:#fff; padding:11px 20px; border-radius:13px; background:linear-gradient(120deg,#FF9E2C,#FF5630 55%,#E5286F); box-shadow:0 10px 24px rgba(255,86,48,0.4);">Start telling</button>
+    </div>
+  </nav>
+
+  <!-- ===================== HOME ===================== -->
+  <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+  <div style="position:relative;">
+    <!-- floating motifs -->
+    <div style="position:absolute; top:40px; right:8%; width:120px; height:120px; border-radius:42% 58% 63% 37%/42% 45% 55% 58%; background:linear-gradient(135deg,#FF9E2C,#FF5630); opacity:0.85; animation:floatA 9s ease-in-out infinite; filter:blur(0.5px);"></div>
+    <div style="position:absolute; top:300px; left:4%; width:80px; height:80px; border-radius:50%; background:linear-gradient(135deg,#FFC94D,#FF9E2C); opacity:0.9; animation:floatB 7s ease-in-out infinite;"></div>
+    <div style="position:absolute; top:120px; left:46%; width:46px; height:46px; border-radius:14px; background:#E5286F; opacity:0.7; animation:floatA 11s ease-in-out infinite;"></div>
+
+    <div style="max-width:1080px; margin:0 auto; padding:90px 40px 40px; text-align:center; position:relative;">
+      <div style="display:inline-flex; align-items:center; gap:9px; padding:8px 16px; border-radius:999px; background:#fff; box-shadow:0 6px 20px rgba(17,32,58,0.07); font-weight:600; font-size:14px; margin-bottom:30px;">
+        <span style="width:8px;height:8px;border-radius:50%;background:#FF9E2C; box-shadow:0 0 0 4px rgba(255,158,44,0.2);"></span>
+        Trained on real Caribbean voices
+      </div>
+      <h1 style="font-family:'Sora',sans-serif; font-weight:800; font-size:76px; line-height:1.02; letter-spacing:-2.5px; margin:0 0 24px;">
+        Tell your story in<br><span style="background:linear-gradient(120deg,#FF9E2C,#FF5630 45%,#E5286F); -webkit-background-clip:text; background-clip:text; color:transparent; background-size:200% auto; animation:shimmer 6s linear infinite;">the voice you grew up with.</span>
+      </h1>
+      <p style="font-size:20px; line-height:1.55; color:#4A5A72; max-width:620px; margin:0 auto 38px;">CariVoice understands Patois, Creole and every island accent in between — turning spoken folklore into living, illustrated tales.</p>
+      <div style="display:flex; gap:14px; justify-content:center; align-items:center; flex-wrap:wrap;">
+        <button onClick="{{ startSession }}" style="border:none; cursor:pointer; font-family:'DM Sans'; font-weight:700; font-size:17px; color:#fff; padding:16px 30px; border-radius:16px; background:linear-gradient(120deg,#FF9E2C,#FF5630 55%,#E5286F); box-shadow:0 16px 36px rgba(255,86,48,0.42);">🎙  Start a recording</button>
+        <button onClick="{{ goLibrary }}" style="border:1.5px solid rgba(17,32,58,0.14); cursor:pointer; font-family:'DM Sans'; font-weight:700; font-size:17px; color:#3A1410; padding:16px 28px; border-radius:16px; background:#fff;">Browse the library</button>
+      </div>
+    </div>
+
+    <!-- accent chips -->
+    <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; padding:18px 40px 70px;">
+      <sc-for list="{{ accents }}" as="a" hint-placeholder-count="5">
+        <span style="padding:9px 18px; border-radius:999px; background:#fff; border:1px solid rgba(17,32,58,0.08); font-weight:600; font-size:14px; box-shadow:0 4px 14px rgba(17,32,58,0.05);">{{ a }}</span>
+      </sc-for>
+    </div>
+
+    <!-- feature band -->
+    <div style="background:#3A1410; padding:72px 40px; position:relative; overflow:hidden;">
+      <div style="position:absolute; top:-60px; right:-40px; width:260px; height:260px; border-radius:50%; background:radial-gradient(circle,#E5286F55,transparent 70%);"></div>
+      <div style="position:absolute; bottom:-80px; left:-30px; width:300px; height:300px; border-radius:50%; background:radial-gradient(circle,#FF9E2C55,transparent 70%);"></div>
+      <div style="max-width:1080px; margin:0 auto; display:grid; grid-template-columns:repeat(3,1fr); gap:24px; position:relative;">
+        <sc-for list="{{ features }}" as="f" hint-placeholder-count="3">
+          <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:22px; padding:30px;">
+            <div style="width:52px; height:52px; border-radius:15px; background:{{ f.grad }}; display:flex; align-items:center; justify-content:center; font-size:24px; margin-bottom:18px;">{{ f.icon }}</div>
+            <h3 style="font-family:'Sora'; color:#fff; font-size:21px; font-weight:700; margin:0 0 10px;">{{ f.title }}</h3>
+            <p style="color:#9DB0CC; font-size:15px; line-height:1.55; margin:0;">{{ f.body }}</p>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ===================== STUDIO ===================== -->
+  <sc-if value="{{ isStudio }}" hint-placeholder-val="{{ true }}">
+  <div style="max-width:1180px; margin:0 auto; padding:46px 40px 80px;">
+    <div style="display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:28px;">
+      <div>
+        <h2 style="font-family:'Sora'; font-size:38px; font-weight:800; letter-spacing:-1px; margin:0 0 6px;">Live Studio</h2>
+        <p style="color:#4A5A72; font-size:16px; margin:0;">Press record and speak your tale — we transcribe and illustrate as you go.</p>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px; padding:9px 16px; border-radius:999px; background:#fff; box-shadow:0 4px 14px rgba(17,32,58,0.06); font-weight:600; font-size:14px;">
+        <span style="width:9px; height:9px; border-radius:50%; background:{{ statusDot }};"></span>{{ statusText }}
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1.15fr; gap:24px; align-items:start;">
+
+      <!-- capture card -->
+      <div style="background:linear-gradient(160deg,#3A1410,#5A241C); border-radius:28px; padding:36px; color:#fff; position:relative; overflow:hidden; box-shadow:0 24px 60px rgba(17,32,58,0.25);">
+        <div style="position:absolute; top:-50px; right:-50px; width:200px; height:200px; border-radius:50%; background:radial-gradient(circle,#FF563044,transparent 70%);"></div>
+        <p style="text-transform:uppercase; letter-spacing:2px; font-size:12px; font-weight:700; color:#7E93B5; margin:0 0 24px;">Voice Capture</p>
+
+        <!-- waveform -->
+        <div ref="{{ barsRef }}" style="display:flex; align-items:center; justify-content:center; gap:4px; height:120px; margin-bottom:8px;">
+          <sc-for list="{{ barList }}" as="b" hint-placeholder-count="44">
+            <span style="display:block; width:5px; height:84px; border-radius:5px; background:linear-gradient(180deg,#FF9E2C,#FF5630 50%,#E5286F); transform:scaleY(0.08); transform-origin:center;"></span>
+          </sc-for>
+        </div>
+        <div style="text-align:center; font-family:'Sora'; font-size:34px; font-weight:700; letter-spacing:1px; margin-bottom:28px; font-variant-numeric:tabular-nums;">{{ timerText }}</div>
+
+        <div style="display:flex; justify-content:center; position:relative;">
+          <div style="position:absolute; top:50%; left:50%; width:88px; height:88px; margin:-44px 0 0 -44px; border-radius:50%; background:#FF5630; opacity:{{ ringOpacity }}; animation:pulseRing 1.6s ease-out infinite;"></div>
+          <button onClick="{{ toggleRecord }}" style="position:relative; width:88px; height:88px; border-radius:50%; border:none; cursor:pointer; background:{{ recBtnBg }}; box-shadow:0 12px 30px rgba(255,86,48,0.5); display:flex; align-items:center; justify-content:center; transition:transform .15s;">
+            <div style="width:{{ recIconSize }}; height:{{ recIconSize }}; background:#fff; border-radius:{{ recIconRadius }};"></div>
+          </button>
+        </div>
+        <p style="text-align:center; color:#7E93B5; font-size:14px; margin:18px 0 0;">{{ recHint }}</p>
+      </div>
+
+      <!-- transcription + scene -->
+      <div style="display:flex; flex-direction:column; gap:24px;">
+        <div style="background:#fff; border-radius:28px; padding:32px; box-shadow:0 18px 44px rgba(17,32,58,0.08); min-height:240px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:18px;">
+            <span style="font-family:'Sora'; font-weight:700; font-size:18px;">Transcript</span>
+            <span style="display:flex; align-items:center; gap:7px; padding:6px 13px; border-radius:999px; background:{{ accentBadgeBg }}; color:{{ accentBadgeColor }}; font-weight:600; font-size:13px;">{{ accentBadgeText }}</span>
+          </div>
+          <p style="font-size:20px; line-height:1.7; color:#23344F; margin:0; min-height:120px;">{{ transcript }}<span style="display:{{ cursorDisplay }}; color:#FF5630; font-weight:700; animation:blink 1s step-end infinite;">▌</span><span style="color:#9DB0CC;">{{ transcriptPlaceholder }}</span></p>
+        </div>
+
+        <!-- scene art -->
+        <div style="background:#fff; border-radius:28px; padding:20px; box-shadow:0 18px 44px rgba(17,32,58,0.08);">
+          <div style="border-radius:18px; height:200px; position:relative; overflow:hidden; background:linear-gradient(135deg,#FF5630,#E5286F 60%,#FF5630); display:flex; align-items:center; justify-content:center;">
+            <div style="position:absolute; inset:0; background-image:radial-gradient(circle at 20% 30%, rgba(255,255,255,0.35) 0, transparent 8px), radial-gradient(circle at 70% 60%, rgba(255,201,77,0.5) 0, transparent 60px), radial-gradient(circle at 85% 20%, rgba(255,158,44,0.5) 0, transparent 50px); opacity:0.9;"></div>
+            <div style="position:absolute; inset:0; background-image:repeating-linear-gradient(45deg, rgba(255,255,255,0.06) 0 8px, transparent 8px 16px);"></div>
+            <div style="position:relative; text-align:center; opacity:{{ sceneOpacity }}; transition:opacity .6s;">
+              <div style="font-size:46px;">🕷️</div>
+              <div style="font-family:'Sora'; color:#fff; font-weight:700; font-size:20px; margin-top:6px; text-shadow:0 2px 12px rgba(0,0,0,0.25);">{{ sceneTitle }}</div>
+            </div>
+            <div style="position:absolute; bottom:0; left:0; right:0; padding:10px 16px; font-size:12px; color:#fff; opacity:{{ sceneOpacity }}; background:linear-gradient(transparent,rgba(0,0,0,0.35)); font-weight:500;">Auto-illustrated scene · abstract motif</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ===================== LIBRARY ===================== -->
+  <sc-if value="{{ isLibrary }}" hint-placeholder-val="{{ true }}">
+  <div style="max-width:1180px; margin:0 auto; padding:46px 40px 80px;">
+    <h2 style="font-family:'Sora'; font-size:38px; font-weight:800; letter-spacing:-1px; margin:0 0 6px;">Story Library</h2>
+    <p style="color:#4A5A72; font-size:16px; margin:0 0 34px;">Tales told and saved across the islands.</p>
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:24px;">
+      <sc-for list="{{ tales }}" as="t" hint-placeholder-count="6">
+        <div style="background:#fff; border-radius:24px; overflow:hidden; box-shadow:0 14px 36px rgba(17,32,58,0.08); cursor:pointer;">
+          <div style="height:150px; background:{{ t.grad }}; position:relative; overflow:hidden;">
+            <div style="position:absolute; inset:0; background-image:radial-gradient(circle at 25% 35%, rgba(255,255,255,0.4) 0, transparent 50px), radial-gradient(circle at 80% 70%, rgba(255,255,255,0.25) 0, transparent 60px);"></div>
+            <div style="position:absolute; inset:0; background-image:repeating-linear-gradient(135deg, rgba(255,255,255,0.07) 0 10px, transparent 10px 20px);"></div>
+            <span style="position:absolute; top:14px; right:14px; padding:5px 12px; border-radius:999px; background:rgba(0,0,0,0.28); color:#fff; font-size:12px; font-weight:600; backdrop-filter:blur(4px);">{{ t.duration }}</span>
+            <span style="position:absolute; bottom:14px; left:16px; font-size:30px;">{{ t.icon }}</span>
+          </div>
+          <div style="padding:20px 22px 24px;">
+            <h3 style="font-family:'Sora'; font-size:19px; font-weight:700; margin:0 0 6px; letter-spacing:-0.3px;">{{ t.title }}</h3>
+            <p style="color:#6A7A92; font-size:14px; margin:0 0 14px;">{{ t.teller }}</p>
+            <span style="display:inline-block; padding:5px 12px; border-radius:999px; background:#FFE7D6; color:#D9461F; font-weight:600; font-size:13px;">{{ t.accent }}</span>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ===================== MOBILE ===================== -->
+  <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ true }}">
+  <div style="display:flex; gap:60px; align-items:center; justify-content:center; flex-wrap:wrap; padding:50px 40px 90px;">
+    <div style="max-width:340px;">
+      <h2 style="font-family:'Sora'; font-size:36px; font-weight:800; letter-spacing:-1px; margin:0 0 14px;">CariVoice<br>in your pocket</h2>
+      <p style="color:#4A5A72; font-size:17px; line-height:1.6; margin:0 0 24px;">Same warm, accent-aware studio — tuned for one-thumb storytelling on the go.</p>
+      <button onClick="{{ goStudio }}" style="border:none; cursor:pointer; font-family:'DM Sans'; font-weight:700; font-size:16px; color:#fff; padding:14px 26px; border-radius:14px; background:linear-gradient(120deg,#FF9E2C,#FF5630 55%,#E5286F); box-shadow:0 12px 28px rgba(255,86,48,0.4);">Open desktop studio</button>
+    </div>
+    <!-- phone frame -->
+    <div style="width:320px; height:660px; border-radius:48px; background:#3A1410; padding:12px; box-shadow:0 40px 80px rgba(17,32,58,0.35); position:relative;">
+      <div style="position:absolute; top:24px; left:50%; transform:translateX(-50%); width:120px; height:30px; background:#3A1410; border-radius:0 0 18px 18px; z-index:5;"></div>
+      <div style="width:100%; height:100%; border-radius:38px; background:#FFF4E8; overflow:hidden; position:relative;">
+        <!-- mobile content -->
+        <div style="padding:46px 22px 22px; height:100%; display:flex; flex-direction:column;">
+          <div style="display:flex; align-items:center; gap:9px; margin-bottom:22px;">
+            <div style="width:30px; height:30px; border-radius:10px; background:linear-gradient(135deg,#FF9E2C,#FF5630,#E5286F);"></div>
+            <span style="font-family:'Sora'; font-weight:800; font-size:17px;">CariVoice</span>
+          </div>
+          <div style="background:linear-gradient(160deg,#3A1410,#5A241C); border-radius:24px; padding:24px 20px; color:#fff; flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; position:relative; overflow:hidden;">
+            <div style="position:absolute; top:-30px; right:-30px; width:130px; height:130px; border-radius:50%; background:radial-gradient(circle,#E5286F55,transparent 70%);"></div>
+            <p style="font-size:13px; color:#7E93B5; letter-spacing:1.5px; font-weight:700; text-transform:uppercase; margin:0;">Listening</p>
+            <div style="display:flex; align-items:center; gap:3px; height:60px;">
+              <span style="width:4px;height:18px;background:#FF9E2C;border-radius:3px;"></span>
+              <span style="width:4px;height:44px;background:#FF5630;border-radius:3px;"></span>
+              <span style="width:4px;height:30px;background:#E5286F;border-radius:3px;"></span>
+              <span style="width:4px;height:52px;background:#FF5630;border-radius:3px;"></span>
+              <span style="width:4px;height:24px;background:#FF9E2C;border-radius:3px;"></span>
+              <span style="width:4px;height:40px;background:#E5286F;border-radius:3px;"></span>
+              <span style="width:4px;height:16px;background:#FF5630;border-radius:3px;"></span>
+            </div>
+            <div style="width:70px; height:70px; border-radius:50%; background:linear-gradient(120deg,#FF9E2C,#FF5630,#E5286F); display:flex; align-items:center; justify-content:center; font-size:30px; box-shadow:0 10px 24px rgba(255,86,48,0.5);">🎙️</div>
+          </div>
+          <div style="background:#fff; border-radius:20px; padding:16px 18px; margin-top:16px; box-shadow:0 8px 22px rgba(17,32,58,0.08);">
+            <span style="display:inline-block; padding:4px 11px; border-radius:999px; background:#FFE7D6; color:#D9461F; font-weight:600; font-size:12px; margin-bottom:8px;">Jamaican Patois · 98%</span>
+            <p style="font-size:14px; line-height:1.55; color:#23344F; margin:0;">Anansi the spider hear say all the wisdom in the world coulda be his…</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { screen: 'home', recording: false, elapsed: 0, transcript: '', done: false };
+
+  barsRef = React.createRef();
+
+  story = "Long time ago, in the green hills of the island, Anansi the spider hear say that all the wisdom in the world coulda be his. So him beg the Sky-God for it, and the Sky-God laugh and say — bring me the python, the hornets, and the leopard, and the wisdom is yours.".split(' ');
+
+  componentDidMount() {
+    this.loop();
+  }
+  componentWillUnmount() {
+    cancelAnimationFrame(this.raf);
+    clearInterval(this.wordTimer);
+    clearInterval(this.tick);
+  }
+
+  loop = () => {
+    const el = this.barsRef.current;
+    if (el) {
+      const t = performance.now() / 1000;
+      const ch = el.children;
+      for (let i = 0; i < ch.length; i++) {
+        let h;
+        if (this.state.recording) {
+          const base = Math.sin(t * 7 + i * 0.55) * 0.5 + 0.5;
+          h = 0.12 + (base * 0.55 + Math.random() * 0.35) * 0.9;
+        } else {
+          h = 0.06 + (Math.sin(t * 1.5 + i * 0.5) * 0.5 + 0.5) * 0.05;
+        }
+        ch[i].style.transform = 'scaleY(' + h.toFixed(3) + ')';
+      }
+    }
+    this.raf = requestAnimationFrame(this.loop);
+  };
+
+  toggleRecord = () => {
+    if (this.state.recording) {
+      this.stop();
+    } else {
+      this.setState({ recording: true, elapsed: 0, transcript: '', done: false });
+      let i = 0;
+      this.wordTimer = setInterval(() => {
+        if (i >= this.story.length) {
+          this.stop();
+          return;
+        }
+        this.setState(s => ({ transcript: s.transcript + (s.transcript ? ' ' : '') + this.story[i] }));
+        i++;
+      }, 150);
+      this.tick = setInterval(() => this.setState(s => ({ elapsed: s.elapsed + 1 })), 1000);
+    }
+  };
+
+  stop = () => {
+    clearInterval(this.wordTimer);
+    clearInterval(this.tick);
+    this.setState({ recording: false, done: true });
+  };
+
+  nav = (screen) => { if (this.state.recording) this.stop(); this.setState({ screen }); };
+
+  renderVals() {
+    const s = this.state;
+    const rec = s.recording;
+    const mm = String(Math.floor(s.elapsed / 60)).padStart(2, '0');
+    const ss = String(s.elapsed % 60).padStart(2, '0');
+    const navColor = (k) => s.screen === k ? '#fff' : '#3A1410';
+    const navBg = (k) => s.screen === k ? 'linear-gradient(120deg,#FF9E2C,#FF5630)' : 'transparent';
+    const hasText = s.transcript.length > 0;
+
+    return {
+      isHome: s.screen === 'home', isStudio: s.screen === 'studio',
+      isLibrary: s.screen === 'library', isMobile: s.screen === 'mobile',
+      goHome: () => this.nav('home'),
+      goLibrary: () => this.nav('library'),
+      goMobile: () => this.nav('mobile'),
+      goStudio: () => this.nav('studio'),
+      startSession: () => { this.nav('studio'); setTimeout(() => { if (!this.state.recording) this.toggleRecord(); }, 350); },
+      homeColor: navColor('home'), homeBg: navBg('home'),
+      studioColor: navColor('studio'), studioBg: navBg('studio'),
+      libraryColor: navColor('library'), libraryBg: navBg('library'),
+      mobileColor: navColor('mobile'), mobileBg: navBg('mobile'),
+
+      barsRef: this.barsRef,
+      barList: Array.from({ length: 44 }, (_, i) => i),
+      timerText: mm + ':' + ss,
+      toggleRecord: this.toggleRecord,
+      recBtnBg: rec ? '#FF5630' : 'linear-gradient(120deg,#FF9E2C,#FF5630,#E5286F)',
+      recIconSize: rec ? '26px' : '30px',
+      recIconRadius: rec ? '6px' : '50%',
+      ringOpacity: rec ? 1 : 0,
+      recHint: rec ? 'Recording — tap to stop' : 'Tap the mic to begin',
+      statusDot: rec ? '#FF5630' : (s.done ? '#D9461F' : '#9DB0CC'),
+      statusText: rec ? 'Listening…' : (s.done ? 'Saved' : 'Ready'),
+
+      transcript: s.transcript,
+      transcriptPlaceholder: hasText ? '' : 'Your words will appear here, in your own accent…',
+      cursorDisplay: rec ? 'inline' : 'none',
+      accentBadgeText: hasText ? 'Jamaican Patois · 98%' : 'Detecting accent…',
+      accentBadgeBg: hasText ? '#FFE7D6' : '#F0F2F6',
+      accentBadgeColor: hasText ? '#D9461F' : '#6A7A92',
+      sceneOpacity: s.done ? 1 : (hasText ? 0.35 : 0),
+      sceneTitle: 'Anansi & the Sky-God',
+
+      accents: ['Jamaican Patois', 'Trinidadian Creole', 'Bajan', 'Haitian Kreyòl', 'Guyanese'],
+      features: [
+        { icon: '🎧', grad: 'linear-gradient(135deg,#FF9E2C,#FF5630)', title: 'Accent-native', body: 'A model trained on thousands of real island voices — not a generic transcriber.' },
+        { icon: '✨', grad: 'linear-gradient(135deg,#FF9E2C,#FF5630)', title: 'Live & illustrated', body: 'Watch your story transcribe and generate scene art as you speak.' },
+        { icon: '📚', grad: 'linear-gradient(135deg,#E5286F,#FF5630)', title: 'A living archive', body: 'Every tale saved to a shared library, preserving folklore for the next generation.' }
+      ],
+      tales: [
+        { title: 'Anansi & the Sky-God', teller: 'Told by Miss Ivy · Jamaica', duration: '4:12', accent: 'Jamaican Patois', icon: '🕷️', grad: 'linear-gradient(135deg,#FF5630,#E5286F 60%,#FF5630)' },
+        { title: 'The Soucouyant', teller: 'Told by Earl · Trinidad', duration: '6:38', accent: 'Trini Creole', icon: '🔥', grad: 'linear-gradient(135deg,#FF9E2C,#FF5630)' },
+        { title: 'Papa Bois of the Forest', teller: 'Told by Lystra · Tobago', duration: '5:01', accent: 'Trini Creole', icon: '🌿', grad: 'linear-gradient(135deg,#FF9E2C,#D9461F)' },
+        { title: 'The Rolling Calf', teller: 'Told by Devon · Jamaica', duration: '3:45', accent: 'Jamaican Patois', icon: '🐂', grad: 'linear-gradient(135deg,#E5286F,#FF5630)' },
+        { title: 'Ti Jean & the Devil', teller: 'Told by Marie · Haiti', duration: '7:20', accent: 'Haitian Kreyòl', icon: '😈', grad: 'linear-gradient(135deg,#FF5630,#FFC94D)' },
+        { title: 'The Diablesse', teller: 'Told by Sandra · Dominica', duration: '5:55', accent: 'Bajan', icon: '🌙', grad: 'linear-gradient(135deg,#D9461F,#FF5630)' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

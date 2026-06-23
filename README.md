@@ -1,26 +1,63 @@
 # CariVoice
-An LLM that primarily utilizes speech to turn into text and product images. The primary use case is to be used as a transcription system for telling Caribbean folklore stories and plays, while being supplemented with images.
 
-# Setup
-To start using CariVoice, fork or clone this repository. You will see two folders: `frontend` and `backend`. For the application to work properly, you will have to place the model within `backend/model` and adjust the `PT_PATH` within `backend/transcribe.py`.
+CariVoice records Caribbean stories, transcribes them with a fine-tuned Whisper
+model, and creates an illustration from the resulting tale.
 
-Within the `frontend` folder, open a terminal within this folder and run the command:
-```bash
-npm run build && npm start
+## Run locally
+
+### 1. Add the speech model (optional)
+
+Place the fine-tuned checkpoint at:
+
+```text
+backend/model/whisper_finetuned_best.pt
 ```
 
-Leave this running, and navigate to the backend folder. Open another terminal in this folder and run the command:
-```bash
+You can use another location by setting `CARIVOICE_MODEL_PATH` to the full path
+of the checkpoint. If no fine-tuned checkpoint is present, CariVoice falls back
+to the standard `openai/whisper-medium` model so transcription still works.
+
+### 2. Start the backend
+
+From the repository root:
+
+```powershell
+cd backend
+python -m pip install -r requirements.txt
 python app.py
 ```
 
-By default, the application should be running on [http://127.0.0.1:5000](http://127.0.0.1:5000) but you can check the terminal of the backend to see the URL to navigate to.
+The API runs at `http://127.0.0.1:5000`. The base Whisper model is downloaded
+from Hugging Face the first time a transcription is requested.
 
+### 3. Start the website
 
-# Demo 
-https://github.com/user-attachments/assets/75a893c2-1569-4b42-b20b-d80b8fe660ff
+In a second terminal:
 
+```powershell
+cd frontend
+npm ci
+npm run dev
+```
 
+Open `http://localhost:3000`.
+
+To use an API hosted somewhere else, create `frontend/.env.local`:
+
+```text
+NEXT_PUBLIC_BACKEND_URL=https://your-api.example.com
+```
+
+Microphone access requires `localhost` or an HTTPS deployment.
+
+## Production checks
+
+```powershell
+cd frontend
+npm run lint
+npm run build
+```
 
 ---
+
 Made with ❤️ by [Overflow Analytics](https://github.com/OAOverflowAnalytics)
